@@ -16,5 +16,5 @@ test('the viewer-request function updates after the origin Lambda', () => {
 
 test('the distribution survives both a stack delete and a replacement', () => {
   const template = Template.fromStack(new AwsWebsiteCdnCdkStack(makeApp(), 'Test'));
-  template.hasResource('AWS::CloudFront::Distribution', {DeletionPolicy: 'Retain', UpdateReplacePolicy: 'Retain'});
+  template.hasResource('AWS::CloudFront::Distribution', {DeletionPolicy: 'RetainExceptOnCreate', UpdateReplacePolicy: 'Retain'});
 });

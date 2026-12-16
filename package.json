@@ -13,6 +13,7 @@
     "diff:changeset": "cdk diff",
     "synth": "cdk synth",
     "deploy": "cdk deploy LazutkinCdn",
+    "deploy:before-move": "cdk deploy LazutkinCdn -c beforeMove=true",
     "destroy": "cdk destroy",
     "test": "node --test \"test/*.test.mjs\"",
     "lint": "prettier --check .",
