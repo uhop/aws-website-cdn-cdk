@@ -2,7 +2,11 @@
 
 const cdk = require('aws-cdk-lib');
 const {AwsWebsiteCdnCdkStack} = require('../lib/aws-website-cdn-cdk-stack.mjs');
+const {DnsStack} = require('../lib/dns-stack.mjs');
 
 const app = new cdk.App();
 
-new AwsWebsiteCdnCdkStack(app, 'AwsWebsiteCdnCdkStack', {});
+// Never AwsWebsiteCdnCdkStack: that stack, in the old account, owns live DNS records and DNSSEC
+// that a deploy of this code would delete.
+new AwsWebsiteCdnCdkStack(app, 'LazutkinCdn', {});
+new DnsStack(app, 'LazutkinDns', {});

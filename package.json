@@ -12,7 +12,7 @@
     "diff": "cdk diff --method=template",
     "diff:changeset": "cdk diff",
     "synth": "cdk synth",
-    "deploy": "cdk deploy",
+    "deploy": "cdk deploy LazutkinCdn",
     "destroy": "cdk destroy",
     "test": "node --test \"test/*.test.mjs\"",
     "lint": "prettier --check .",

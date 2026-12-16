@@ -1,6 +1,5 @@
 {
   "app": "node bin/aws-website-cdn-cdk.js",
-  "profile": "apodictum",
   "watch": {
     "include": ["**"],
     "exclude": ["README.md", "cdk*.json", "jest.config.js", "package*.json", "yarn.lock", "node_modules", "test"]
