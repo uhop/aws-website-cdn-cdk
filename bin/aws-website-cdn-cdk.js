@@ -9,4 +9,5 @@ const app = new cdk.App();
 // Never AwsWebsiteCdnCdkStack: that stack, in the old account, owns live DNS records and DNSSEC
 // that a deploy of this code would delete.
 const {distribution} = new AwsWebsiteCdnCdkStack(app, 'LazutkinCdn', {});
-new DnsStack(app, 'LazutkinDns', {distribution});
+// The zones would survive a destroy, and every record in them would not.
+new DnsStack(app, 'LazutkinDns', {distribution, terminationProtection: true});
