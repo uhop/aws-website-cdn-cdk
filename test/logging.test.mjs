@@ -47,9 +47,10 @@ test('standard logging v2 delivers the PII-free field set to the cloudfront-v2/ 
 
   template.resourceCountIs('AWS::Logs::DeliverySource', 1);
   template.hasResourceProperties('AWS::Logs::DeliverySource', {LogType: 'ACCESS_LOGS'});
+  const [logsBucketId] = Object.keys(template.findResources('AWS::S3::Bucket', {Properties: {BucketNamePrefix: 'lazutkin-com-logs'}}));
   template.hasResourceProperties('AWS::Logs::DeliveryDestination', {
     OutputFormat: 'w3c',
-    DestinationResourceArn: 'arn:aws:s3:::www.lazutkin.com-logs/cloudfront-v2',
+    DestinationResourceArn: {'Fn::Join': ['', [{'Fn::GetAtt': [logsBucketId, 'Arn']}, '/cloudfront-v2']]},
   });
 
   const deliveries = Object.values(template.findResources('AWS::Logs::Delivery'));
