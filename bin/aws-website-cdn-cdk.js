@@ -8,5 +8,5 @@ const app = new cdk.App();
 
 // Never AwsWebsiteCdnCdkStack: that stack, in the old account, owns live DNS records and DNSSEC
 // that a deploy of this code would delete.
-new AwsWebsiteCdnCdkStack(app, 'LazutkinCdn', {});
-new DnsStack(app, 'LazutkinDns', {});
+const {distribution} = new AwsWebsiteCdnCdkStack(app, 'LazutkinCdn', {});
+new DnsStack(app, 'LazutkinDns', {distribution});
