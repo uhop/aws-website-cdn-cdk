@@ -46,6 +46,8 @@ const HEAD_TABLE = {
   'demo.swf.zst': {ContentLength: 700},
   // No siblings (pagefind's own files are pre-gzipped): identity.
   'chunk.pf_index': {ContentType: 'binary/octet-stream', ContentLength: 1000, ETag: '"c"', LastModified: new Date('2026-10-13T00:00:00Z')},
+  // The blog's deploy stamps this type on purpose: `mime` knows .ipk as something else.
+  'app.ipk': {ContentType: 'application/octet-stream', ContentLength: 1000, ETag: '"i"', LastModified: new Date('2026-12-16T00:00:00Z')},
   // Stored with no type at all, and an extension no table knows.
   'blob.unknownext': {ContentLength: 1000, ETag: '"u"', LastModified: new Date('2026-10-13T00:00:00Z')},
 };
@@ -137,6 +139,12 @@ test('a file no table knows is application/octet-stream, never S3’s binary/oct
     assert.equal(res.statusCode, 200, path);
     assert.equal(res.headers['Content-Type'], 'application/octet-stream', path);
   }
+});
+
+test('an explicit application/octet-stream is served as stored, whatever the name suggests', async () => {
+  const res = await handler(event('/app.ipk', {'x-cache-variant': 'bgz'}));
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.headers['Content-Type'], 'application/octet-stream');
 });
 
 test('a type with no siblings is served as stored', async () => {
